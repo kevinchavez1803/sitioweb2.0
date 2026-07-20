@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>No soy un robot</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .captcha{
+            border:1px solid gray;
+            padding:20px;
+            border-radius:10px;
+            width:300px;
+        }
+
+        button{
+            margin-top:20px;
+            padding:10px 20px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="captcha">
+
+    <h3>Verificación</h3>
+
+    <input type="checkbox" id="robot">
+    <label>No soy un robot</label>
+
+    <br>
+
+    <button onclick="verificar()">
+        Continuar
+    </button>
+
+    <p id="mensaje"></p>
+
+</div>
+
+<script>
+
+function verificar(){
+
+    let estado =
+        document.getElementById("robot").checked;
+
+    if(estado){
+        document.getElementById("mensaje").innerHTML =
+        " Usuario verificado";
+        window.location.href="inicio.html";
+    }
+    else{
+        document.getElementById("mensaje").innerHTML =
+        " Debe confirmar la verificación";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
